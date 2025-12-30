@@ -1,5 +1,5 @@
 view: sales_payments {
-  sql_table_name: `@{GCP_PROJECT_ID}.@{REPORTING_DATASET}.SalesPayments` ;;
+  sql_table_name: `bigquery-expertise.CORTEX_ORACLE_EBS_REPORTING.SalesPayments` ;;
 
 dimension: amount_adjusted {
   type: number

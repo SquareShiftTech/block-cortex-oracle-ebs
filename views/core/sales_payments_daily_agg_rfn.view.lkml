@@ -45,7 +45,7 @@ view: +sales_payments_daily_agg {
   extends: [otc_common_currency_fields_ext, sales_payments_common_amount_fields_ext]
   fields_hidden_by_default: yes
 
-  sql_table_name: {%- assign test_data = _user_attributes['cortex_oracle_ebs_use_test_data'] | upcase -%}{%- if test_data == 'YES' -%}${sales_payments_daily_agg_test_data_sdt.SQL_TABLE_NAME}{%- else -%}`@{GCP_PROJECT_ID}.@{REPORTING_DATASET}.SalesPaymentsDailyAgg`{%- endif -%} ;;
+  sql_table_name: `bigquery-expertise.CORTEX_ORACLE_EBS_REPORTING.SalesPaymentsDailyAgg`;;
 
   dimension: key {
     hidden: yes

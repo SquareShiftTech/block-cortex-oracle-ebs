@@ -1,5 +1,5 @@
 view: sales_applied_receivables_daily_agg {
-  sql_table_name: `@{GCP_PROJECT_ID}.@{REPORTING_DATASET}.SalesAppliedReceivablesDailyAgg` ;;
+  sql_table_name: `bigquery-expertise.CORTEX_ORACLE_EBS_REPORTING.SalesAppliedReceivablesDailyAgg` ;;
 
  dimension: amounts {
   hidden: yes

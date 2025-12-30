@@ -32,10 +32,10 @@ explore: sales_payments_dso_days_agg_pdt {
   label: "Sales Payments Days Sales Outstanding (DSO) Aggregate"
   description: "Provides Days Sales Outstanding (DSO) values for each Target Currency and DSO Days combination."
 
-  always_filter: {
-  filters: [target_currency_code: "{{ _user_attributes['cortex_oracle_ebs_default_currency'] }}",
-            dso_days_string: "365"]
-  }
+  # always_filter: {
+  # filters: [target_currency_code: "{{ _user_attributes['cortex_oracle_ebs_default_currency'] }}",
+  #           dso_days_string: "365"]
+  # }
 
 
 }

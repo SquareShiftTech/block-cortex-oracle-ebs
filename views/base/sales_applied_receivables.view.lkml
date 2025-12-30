@@ -1,5 +1,5 @@
 view: sales_applied_receivables {
-  sql_table_name: `@{GCP_PROJECT_ID}.@{REPORTING_DATASET}.SalesAppliedReceivables` ;;
+  sql_table_name: `bigquery-expertise.CORTEX_ORACLE_EBS_REPORTING.SalesAppliedReceivables` ;;
 
  dimension: amount_applied {
   type: number

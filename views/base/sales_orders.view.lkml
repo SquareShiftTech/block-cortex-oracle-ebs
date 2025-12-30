@@ -1,5 +1,5 @@
 view: sales_orders {
-  sql_table_name: `@{GCP_PROJECT_ID}.@{REPORTING_DATASET}.SalesOrders` ;;
+  sql_table_name: `bigquery-expertise.CORTEX_ORACLE_EBS_REPORTING.SalesOrders` ;;
 
   dimension: bill_to_customer_country {
     type: string

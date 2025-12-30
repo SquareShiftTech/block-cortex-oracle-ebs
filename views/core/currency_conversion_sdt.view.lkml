@@ -7,7 +7,7 @@
 #   otc_common_parameters_xvw
 #
 # SOURCE
-#   `@{GCP_PROJECT_ID}.@{REPORTING_DATASET}.CurrencyRateMD`
+#   `bigquery-expertise.CORTEX_ORACLE_EBS_REPORTING.CurrencyRateMD`
 #
 # REFERENCED BY
 #   Explores & Views:
@@ -26,7 +26,7 @@ view: currency_conversion_sdt {
           TO_CURRENCY,
           CONVERSION_RATE
         FROM
-          `@{GCP_PROJECT_ID}.@{REPORTING_DATASET}.CurrencyRateMD`
+          `bigquery-expertise.CORTEX_ORACLE_EBS_REPORTING.CurrencyRateMD`
         WHERE
             TO_CURRENCY = {% parameter otc_common_parameters_xvw.parameter_target_currency %}
          ;;

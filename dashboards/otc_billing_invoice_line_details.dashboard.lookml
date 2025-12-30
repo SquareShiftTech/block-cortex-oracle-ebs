@@ -64,7 +64,7 @@
   - name: item_language
     title: Language of Item Description
     type: field_filter
-    default_value: "{{ _user_attributes['cortex_oracle_ebs_default_language'] }}"
+    # default_value: "{{ _user_attributes['cortex_oracle_ebs_default_language'] }}"
     allow_multiple_values: false
     required: false
     ui_config:

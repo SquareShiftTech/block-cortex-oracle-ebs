@@ -1,5 +1,5 @@
 view: sales_payments_daily_agg {
-  sql_table_name: `@{GCP_PROJECT_ID}.@{REPORTING_DATASET}.SalesPaymentsDailyAgg` ;;
+  sql_table_name: `bigquery-expertise.CORTEX_ORACLE_EBS_REPORTING.SalesPaymentsDailyAgg` ;;
 
   dimension: amounts {
     hidden: yes

@@ -1,5 +1,5 @@
 view: sales_orders_daily_agg {
-  sql_table_name: `@{GCP_PROJECT_ID}.@{REPORTING_DATASET}.SalesOrdersDailyAgg` ;;
+  sql_table_name: `bigquery-expertise.CORTEX_ORACLE_EBS_REPORTING.SalesOrdersDailyAgg` ;;
 
  dimension: bill_to_customer_country {
   type: string

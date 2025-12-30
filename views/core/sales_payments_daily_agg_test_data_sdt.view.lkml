@@ -133,7 +133,7 @@ FROM (
       SUM(TAX_ORIGINAL) AS TOTAL_TAX_ORIGINAL,
       SUM(TAX_REMAINING) AS TOTAL_TAX_REMAINING
     FROM
-      `@{GCP_PROJECT_ID}.@{REPORTING_DATASET}.SalesPayments`
+      `bigquery-expertise.CORTEX_ORACLE_EBS_REPORTING.SalesPayments`
     GROUP BY
       TRANSACTION_DATE,
       BILL_TO_SITE_USE_ID,
@@ -150,9 +150,9 @@ FROM (
         SELECT
           DISTINCT TO_CURRENCY AS TargetCurrs
         FROM
-          `@{GCP_PROJECT_ID}.@{REPORTING_DATASET}.CurrencyRateMD`) ) )
+          `bigquery-expertise.CORTEX_ORACLE_EBS_REPORTING.CurrencyRateMD`) ) )
   LEFT JOIN
-    `@{GCP_PROJECT_ID}.@{REPORTING_DATASET}.CurrencyRateMD` AS CurrRates
+    `bigquery-expertise.CORTEX_ORACLE_EBS_REPORTING.CurrencyRateMD` AS CurrRates
   ON
     ( COALESCE(PaymentsAgg.EXCHANGE_DATE, PaymentsAgg.TRANSACTION_DATE) = CurrRates.CONVERSION_DATE )
     AND PaymentsAgg.CURRENCY_CODE = CurrRates.FROM_CURRENCY

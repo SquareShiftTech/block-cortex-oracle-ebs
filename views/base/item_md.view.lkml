@@ -1,5 +1,5 @@
 view: item_md {
-  sql_table_name: `@{GCP_PROJECT_ID}.@{REPORTING_DATASET}.ItemMD` ;;
+  sql_table_name: `bigquery-expertise.CORTEX_ORACLE_EBS_REPORTING.ItemMD` ;;
 
   dimension: allowed_units_lookup_code {
     type: number

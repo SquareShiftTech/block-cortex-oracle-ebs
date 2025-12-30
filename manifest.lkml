@@ -1,15 +1,15 @@
 constant: CONNECTION_NAME {
-  value: "cortex"
+  value: "block-cortex-oracle-ebs"
   export: override_required
 }
 
 constant: GCP_PROJECT_ID {
-  value: "GCP Project ID"
+  value: "bigquery-expertise"
   export: override_required
 }
 
 constant: REPORTING_DATASET {
-  value: "Reporting Dataset Name"
+  value: "CORTEX_ORACLE_EBS_REPORTING"
   export: override_required
 }
 
@@ -18,18 +18,23 @@ constant: REPORTING_DATASET {
 # CATEGORY SET and DEFAULT TARGET DATE
 #{
 # Define values for category set and default target date based on user attribute values.
+# constant: category_set {
+#   value: "{% assign category_set = _user_attributes['cortex_oracle_ebs_category_set_name'] %}'{{category_set}}'"
+# }
 constant: category_set {
-  value: "{% assign category_set = _user_attributes['cortex_oracle_ebs_category_set_name'] %}'{{category_set}}'"
+  value: "''"
 }
 
 # If using test data, set target date to 3/28/2024 to match dates in that dataset otherwise use current date.
+# constant: default_target_date {
+#   value:  "{%- assign test_data = _user_attributes['cortex_oracle_ebs_use_test_data'] | upcase -%}
+#   {%- if test_data == 'YES' -%}
+#   {%- assign td = '2024-03-28' -%} {%- else -%}
+#   {%- assign td = 'now' | date: '%Y-%m-%d' -%}{%- endif -%}'{{td}}'"
+# }
 constant: default_target_date {
-  value:  "{%- assign test_data = _user_attributes['cortex_oracle_ebs_use_test_data'] | upcase -%}
-  {%- if test_data == 'YES' -%}
-  {%- assign td = '2024-03-28' -%} {%- else -%}
-  {%- assign td = 'now' | date: '%Y-%m-%d' -%}{%- endif -%}'{{td}}'"
+  value: "{% assign td = 'now' | date: '%Y-%m-%d' %}'{{td}}'"
 }
-
 #} end constants for category set and target date
 
 #########################################################

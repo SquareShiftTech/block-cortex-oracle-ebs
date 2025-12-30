@@ -11,7 +11,7 @@
 #     target date if test data set (see constant default_target_date)
 #
 # SOURCES
-#   `@{GCP_PROJECT_ID}.@{REPORTING_DATASET}.SalesPaymentsDailyAgg`
+#   `bigquery-expertise.CORTEX_ORACLE_EBS_REPORTING.SalesPaymentsDailyAgg`
 #   Extends view otc_common_currency_fields_ext.view
 #
 # REFERENCED BY
@@ -36,7 +36,7 @@ view: sales_payments_dso_days_agg_pdt {
   extends: [otc_common_currency_fields_ext]
 
   derived_table: {
-      datagroup_trigger: sales_payments_daily_agg_change
+      # datagroup_trigger: sales_payments_daily_agg_change
 
       sql: SELECT
               DSO_DAYS,
@@ -62,7 +62,7 @@ view: sales_payments_dso_days_agg_pdt {
                     UNNEST(ARRAY[30,90,365]) AS DSO_DAYS
                   ) dso
              JOIN
-              `@{GCP_PROJECT_ID}.@{REPORTING_DATASET}.SalesPaymentsDailyAgg` hdr
+              `bigquery-expertise.CORTEX_ORACLE_EBS_REPORTING.SalesPaymentsDailyAgg` hdr
                ON
               hdr.TRANSACTION_DATE BETWEEN dso.DSO_START_DATE
               AND dso.DSO_END_DATE

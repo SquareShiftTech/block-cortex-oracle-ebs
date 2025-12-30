@@ -204,22 +204,14 @@ view: +sales_payments {
   dimension: is_open_and_overdue {
     hidden: no
     group_label: "Payment Status"
-    sql:  {%- assign test_data = _user_attributes['cortex_oracle_ebs_use_test_data'] | upcase -%}
-          {%- if test_data == 'YES' -%}
-             ${due_raw} < DATE(@{default_target_date}) AND ${is_open}
-          {%- else -%}${TABLE}.IS_OPEN_AND_OVERDUE
-          {%- endif -%};;
+    sql:  ${TABLE}.IS_OPEN_AND_OVERDUE;;
   }
 
 #--> if test data is used, re-compute days overdue using the target end date of the test dataset.
   dimension: is_doubtful {
     hidden: no
     group_label: "Payment Status"
-    sql: {% assign test_data = _user_attributes['cortex_oracle_ebs_use_test_data'] | upcase %}
-         {% if test_data == 'YES' %}
-            ${days_overdue} > 90 AND ${is_open}
-         {% else %}${TABLE}.IS_DOUBTFUL
-         {% endif%};;
+    sql: ${TABLE}.IS_DOUBTFUL;;
   }
 
   dimension: was_closed_late {
@@ -238,11 +230,7 @@ view: +sales_payments {
   dimension: days_overdue {
     hidden: yes
     # description: "If open and overdue, number of days past due date"
-    sql: {% assign test_data = _user_attributes['cortex_oracle_ebs_use_test_data'] | upcase %}
-         {% if test_data == 'YES' %}
-             IF(${is_open_and_overdue},DATE_DIFF(DATE(@{default_target_date}), ${due_raw}, DAY),NULL)
-         {% else %}${TABLE}.DAYS_OVERDUE
-         {% endif%} ;;
+    sql:${TABLE}.DAYS_OVERDUE ;;
   }
 
   dimension: days_late {

@@ -18,7 +18,7 @@
   title: OTC Template for Sales Orders
   description: "Template which defines filters and elements used on sales orders-related dashboards. Extendable and customizable."
 
-  extension: required
+  # extension: required
   extends: otc_template_core
 
   filters:

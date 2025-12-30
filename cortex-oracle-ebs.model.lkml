@@ -1,4 +1,4 @@
-connection: "@{CONNECTION_NAME}"
+connection: "block-cortex-oracle-ebs"
 
 label: "Cortex Oracle EBS"
 

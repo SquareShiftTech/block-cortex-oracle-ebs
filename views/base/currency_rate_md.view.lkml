@@ -1,5 +1,5 @@
 view: currency_rate_md {
-  sql_table_name: `@{GCP_PROJECT_ID}.@{REPORTING_DATASET}.CurrencyRateMD` ;;
+  sql_table_name: `bigquery-expertise.CORTEX_ORACLE_EBS_REPORTING.CurrencyRateMD` ;;
 
   dimension_group: conversion {
     type: time

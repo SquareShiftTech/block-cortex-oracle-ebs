@@ -95,7 +95,7 @@
   - name: target_currency
     title: Target Currency
     type: field_filter
-    default_value: "{{ _user_attributes['cortex_oracle_ebs_default_currency'] }}"
+    # default_value: "{{ _user_attributes['cortex_oracle_ebs_default_currency'] }}"
     allow_multiple_values: false
     required: false
     ui_config:

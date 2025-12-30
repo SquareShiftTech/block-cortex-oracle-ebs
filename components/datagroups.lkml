@@ -1,11 +1,11 @@
 datagroup: oracle_ebs_default_datagroup {
   max_cache_age: "12 hours"
-  sql_trigger: SELECT MAX(LAST_UPDATE_TS) FROM `@{GCP_PROJECT_ID}.@{REPORTING_DATASET}.SalesOrders` ;;
+  sql_trigger: SELECT MAX(LAST_UPDATE_TS) FROM `bigquery-expertise.CORTEX_ORACLE_EBS_REPORTING.SalesOrders` ;;
   description: "Triggers when either the maximum cache age surpasses 12 hours or when the maximum value for the Last Update Timestamp in Sales Orders changes."
 }
 
 datagroup: sales_payments_daily_agg_change {
-  sql_trigger: SELECT MAX(transaction_date) FROM `@{GCP_PROJECT_ID}.@{REPORTING_DATASET}.SalesPaymentsDailyAgg` ;;
+  sql_trigger: SELECT MAX(transaction_date) FROM `bigquery-expertise.CORTEX_ORACLE_EBS_REPORTING.SalesPaymentsDailyAgg` ;;
   description: "Triggers when max(transaction_date) in SalesPaymentsDailyAgg changes"
 }
 
